@@ -1,0 +1,31 @@
+id,input,expected,category
+1,She go to college every day.,She goes to college every day.,SVA
+2,He have completed the assignment.,He has completed the assignment.,SVA
+3,They was playing cricket.,They were playing cricket.,SVA
+4,I am interested on NLP.,I am interested in NLP.,Prep
+5,Each student have submitted the report.,Each student has submitted the report.,SVA
+6,The results of the experiment is significant.,The results of the experiment are significant.,SVA
+7,She discussed about the research proposal.,She discussed the research proposal.,Prep
+8,He bought an university book.,He bought a university book.,Article
+9,I have seen him yesterday.,I saw him yesterday.,Tense
+10,The students completed their assignments.,The students completed their assignments.,Control
+11,She did not went to class.,She did not go to class.,Tense
+12,He is working here since 2020.,He has been working here since 2020.,Tense
+13,These book are expensive.,These books are expensive.,Number
+14,There are many student in the room.,There are many students in the room.,Number
+15,The child hurt themselves.,The child hurt themself.,Pronoun
+16,She gave to me the book.,She gave me the book.,Order
+17,I don't know where is he.,I don't know where he is.,Order
+18,He bought a apple.,He bought an apple.,Article
+19,She is an European citizen.,She is a European citizen.,Article
+20,He is a engineer.,He is an engineer.,Article
+21,We was ready.,We were ready.,SVA
+22,It go very fast.,It goes very fast.,SVA
+23,She explained me the problem.,She explained the problem to me.,Order
+24,You was correct.,You were correct.,SVA
+25,Those book belong to me.,Those books belong to me.,Number
+26,The report is clear and concise.,The report is clear and concise.,Control
+27,She has finished her work.,She has finished her work.,Control
+28,They were waiting outside.,They were waiting outside.,Control
+29,I am interested in machine learning.,I am interested in machine learning.,Control
+30,Each student has submitted the report.,Each student has submitted the report.,Control

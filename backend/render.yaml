@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: grammar-correction-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --workers 2 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT app:app
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.10
+      - key: USE_LANGUAGETOOL
+        value: "false"
+      - key: ALLOWED_ORIGINS
+        value: "*"

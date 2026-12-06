@@ -1,0 +1,3 @@
+Configuration,Precision,Recall,F0.5,Exact match,Overcorrection
+Hybrid conservative,0.917,0.917,0.917,0.933,0.000
+Basic aggressive baseline,0.746,0.875,0.769,0.733,0.333
