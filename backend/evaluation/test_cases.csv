@@ -1,31 +1,36 @@
-id,input,expected,category
-1,She go to college every day.,She goes to college every day.,SVA
-2,He have completed the assignment.,He has completed the assignment.,SVA
-3,They was playing cricket.,They were playing cricket.,SVA
-4,I am interested on NLP.,I am interested in NLP.,Prep
-5,Each student have submitted the report.,Each student has submitted the report.,SVA
-6,The results of the experiment is significant.,The results of the experiment are significant.,SVA
-7,She discussed about the research proposal.,She discussed the research proposal.,Prep
-8,He bought an university book.,He bought a university book.,Article
-9,I have seen him yesterday.,I saw him yesterday.,Tense
-10,The students completed their assignments.,The students completed their assignments.,Control
-11,She did not went to class.,She did not go to class.,Tense
-12,He is working here since 2020.,He has been working here since 2020.,Tense
-13,These book are expensive.,These books are expensive.,Number
-14,There are many student in the room.,There are many students in the room.,Number
-15,The child hurt themselves.,The child hurt themself.,Pronoun
-16,She gave to me the book.,She gave me the book.,Order
-17,I don't know where is he.,I don't know where he is.,Order
-18,He bought a apple.,He bought an apple.,Article
-19,She is an European citizen.,She is a European citizen.,Article
-20,He is a engineer.,He is an engineer.,Article
-21,We was ready.,We were ready.,SVA
-22,It go very fast.,It goes very fast.,SVA
-23,She explained me the problem.,She explained the problem to me.,Order
-24,You was correct.,You were correct.,SVA
-25,Those book belong to me.,Those books belong to me.,Number
-26,The report is clear and concise.,The report is clear and concise.,Control
-27,She has finished her work.,She has finished her work.,Control
-28,They were waiting outside.,They were waiting outside.,Control
-29,I am interested in machine learning.,I am interested in machine learning.,Control
-30,Each student has submitted the report.,Each student has submitted the report.,Control
+id,input,expected,category,is_correct
+1,She go to college every day.,She goes to college every day.,Subject-verb agreement,0
+2,He have completed the assignment.,He has completed the assignment.,Subject-verb agreement,0
+3,They was playing cricket.,They were playing cricket.,Subject-verb agreement,0
+4,Each student have submitted the report.,Each student has submitted the report.,Subject-verb agreement,0
+5,The results of the experiment is significant.,The results of the experiment are significant.,Subject-verb agreement,0
+6,I have seen him yesterday.,I saw him yesterday.,Verb tense and aspect,0
+7,She discussed about the research proposal.,She discussed the research proposal.,Preposition,0
+8,She did not went to class.,She did not go to class.,Verb tense and aspect,0
+9,He is working here since 2020.,He has been working here since 2020.,Verb tense and aspect,0
+10,She has finish the assignment.,She has finished the assignment.,Verb tense and aspect,0
+11,He bought an university book.,He bought a university book.,Article and determiner,0
+12,She is an European citizen.,She is a European citizen.,Article and determiner,0
+13,He is a engineer.,He is an engineer.,Article and determiner,0
+14,She ate a apple.,She ate an apple.,Article and determiner,0
+15,I am interested on NLP.,I am interested in NLP.,Preposition,0
+16,She discussed about the proposal.,She discussed the proposal.,Preposition,0
+17,He is good in mathematics.,He is good at mathematics.,Preposition,0
+18,They arrived to the airport early.,They arrived at the airport early.,Preposition,0
+19,These book are expensive.,These books are expensive.,Singular/plural noun,0
+20,There are many student in the room.,There are many students in the room.,Singular/plural noun,0
+21,Those book belong to me.,Those books belong to me.,Singular/plural noun,0
+22,The boy hurt themselves.,The boy hurt himself.,Pronoun agreement,0
+23,Every student must submit their assignment.,Every student must submit their assignment.,Pronoun agreement,1
+24,She gave to me the book.,She gave me the book.,Incorrect word order,0
+25,I don't know where is he.,I don't know where he is.,Incorrect word order,0
+26,The students completed their assignments.,The students completed their assignments.,Correct control,1
+27,She has finished her work.,She has finished her work.,Correct control,1
+28,They were waiting outside.,They were waiting outside.,Correct control,1
+29,I am interested in machine learning.,I am interested in machine learning.,Correct control,1
+30,Each student has submitted the report.,Each student has submitted the report.,Correct control,1
+31,The results of the experiment are significant.,The results of the experiment are significant.,Correct control,1
+32,I goes to school every day.,I go to school every day.,Subject-verb agreement,0
+33,"The article is titled ""She Go to College"".","The article is titled ""She Go to College"".",Correct control - quoted title,1
+34,The child hurt themselves.,The child hurt themselves.,Correct control - singular they,1
+35,"The song is titled ""They Was Alone"".","The song is titled ""They Was Alone"".",Correct control - quoted title,1

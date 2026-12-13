@@ -1,0 +1,34 @@
+{
+    "test_sentences": 1312,
+    "reference_pairs": 2376,
+    "sentences_with_alternative_references": 1064,
+    "dataset": "conll2014_prepared.csv",
+    "evaluation_note": "Sentence-level scoring. A correction is accepted when it matches any retained annotator reference. Correct controls are sentences for which every reference equals the source. A changed output that matches no correction reference is a false positive; it is also a false negative when references require a change. These are not token-level ERRANT or official M2 scores.",
+    "language_tool_evaluated": false,
+    "configurations": {
+        "Deployed API": {
+            "true_positives": 0,
+            "false_positives": 1,
+            "false_negatives": 901,
+            "true_negatives": 410,
+            "exact_matches": 410,
+            "correct_controls": 136,
+            "overcorrected_controls": 1,
+            "dataset_sentences": 1312,
+            "reference_pairs": 2376,
+            "sentences_with_alternative_references": 1064,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f0.5": 0.0,
+            "accuracy": 0.3125,
+            "exact_match_accuracy": 0.3125,
+            "overcorrection_rate": 0.0074
+        }
+    },
+    "evaluation_target": "deployed_api",
+    "api_base_url": "https://grammarerrorcorrection-nlpapplications.onrender.com",
+    "service_health_status": "ok",
+    "language_tool_available": false,
+    "language_tool_enabled": false,
+    "correction_engine": "hybrid-rules-languagetool"
+}

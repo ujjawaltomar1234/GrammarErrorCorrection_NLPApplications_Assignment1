@@ -1,0 +1,46 @@
+{
+    "test_sentences": 35,
+    "reference_pairs": 35,
+    "sentences_with_alternative_references": 0,
+    "dataset": "test_cases.csv",
+    "evaluation_note": "Sentence-level scoring. A correction is accepted when it matches any retained annotator reference. Correct controls are sentences for which every reference equals the source. A changed output that matches no correction reference is a false positive; it is also a false negative when references require a change. These are not token-level ERRANT or official M2 scores.",
+    "language_tool_evaluated": false,
+    "configurations": {
+        "Basic rules (no overcorrection prevention)": {
+            "true_positives": 23,
+            "false_positives": 2,
+            "false_negatives": 2,
+            "true_negatives": 8,
+            "exact_matches": 31,
+            "correct_controls": 10,
+            "overcorrected_controls": 2,
+            "dataset_sentences": 35,
+            "reference_pairs": 35,
+            "sentences_with_alternative_references": 0,
+            "precision": 0.92,
+            "recall": 0.92,
+            "f0.5": 0.92,
+            "accuracy": 0.8857,
+            "exact_match_accuracy": 0.8857,
+            "overcorrection_rate": 0.2
+        },
+        "Conservative rules (with overcorrection prevention)": {
+            "true_positives": 23,
+            "false_positives": 0,
+            "false_negatives": 2,
+            "true_negatives": 10,
+            "exact_matches": 33,
+            "correct_controls": 10,
+            "overcorrected_controls": 0,
+            "dataset_sentences": 35,
+            "reference_pairs": 35,
+            "sentences_with_alternative_references": 0,
+            "precision": 1.0,
+            "recall": 0.92,
+            "f0.5": 0.9829,
+            "accuracy": 0.9429,
+            "exact_match_accuracy": 0.9429,
+            "overcorrection_rate": 0.0
+        }
+    }
+}

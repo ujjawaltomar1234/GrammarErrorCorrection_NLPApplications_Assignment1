@@ -1,1 +1,125 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Intelligent Grammar Corrector</title><link rel="stylesheet" href="style.css"></head><body><header><span>NLP • FLASK API • HYBRID ENGINE</span><h1>Intelligent Grammar Corrector</h1><p>Detect, classify, explain and correct English grammar.</p></header><main><section><label for="text">Your text</label><textarea id="text" maxlength="10000" placeholder="She go to college every day."></textarea><div class="row"><small id="status" role="status"></small><button id="check">Check Grammar</button></div></section><section id="out" class="hidden"><h2>Results</h2><div id="summary"></div><div id="cards"></div></section></main><script src="config.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <title>
+        Grammar Error Detection and Correction
+    </title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="hero">
+        <div class="page-width">
+            <p class="eyebrow">
+                NLP APPLICATION
+            </p>
+
+            <h1>
+                Grammar Error Detection and Correction
+            </h1>
+
+            <p class="hero-description">
+                Enter English sentences or paragraphs to
+                identify, classify, explain and correct
+                grammatical errors.
+            </p>
+        </div>
+    </header>
+
+    <main class="page-width">
+        <section
+            class="panel"
+            aria-labelledby="input-heading"
+        >
+            <div class="section-heading">
+                <div>
+                    <h2 id="input-heading">
+                        Input Section
+                    </h2>
+
+                    <p>
+                        Enter one or more English sentences.
+                    </p>
+                </div>
+            </div>
+
+            <label for="text">
+                Sentence or paragraph
+            </label>
+
+            <textarea
+                id="text"
+                maxlength="10000"
+                placeholder="Example: She go to college every day. They was playing cricket."
+            ></textarea>
+
+            <div class="input-information">
+                <span id="character-count">
+                    0 / 10,000 characters
+                </span>
+
+                <span
+                    id="status"
+                    role="status"
+                    aria-live="polite"
+                ></span>
+            </div>
+
+            <div class="actions">
+                <button
+                    id="check-grammar"
+                    type="button"
+                    class="primary-button"
+                >
+                    Check Grammar
+                </button>
+
+                <button
+                    id="clear"
+                    type="button"
+                    class="secondary-button"
+                >
+                    Clear
+                </button>
+            </div>
+        </section>
+
+        <section
+            id="output-section"
+            class="panel hidden"
+            aria-labelledby="output-heading"
+        >
+            <div class="section-heading">
+                <div>
+                    <h2 id="output-heading">
+                        Output Section
+                    </h2>
+
+                    <p>
+                        Sentence-by-sentence grammar analysis.
+                    </p>
+                </div>
+            </div>
+
+            <div id="results"></div>
+        </section>
+    </main>
+
+    <footer>
+        Hybrid NLP Grammar Correction
+        · Flask REST API
+        · HTML, CSS and JavaScript
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
