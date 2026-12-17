@@ -56,6 +56,47 @@ def test_correction_uses_rules_when_language_tool_is_unavailable(
     )
 
 
+def test_language_tool_failure_returns_rule_results_with_a_warning(
+    client,
+    monkeypatch,
+):
+    class FailingLanguageTool:
+        def __init__(self):
+            self.calls = 0
+
+        def check(self, _sentence):
+            self.calls += 1
+            raise TimeoutError("LanguageTool timed out")
+
+    failing_tool = FailingLanguageTool()
+    monkeypatch.setattr(app_module.engine, "tool", failing_tool)
+
+    response = client.post(
+        "/correct",
+        json={
+            "text": (
+                "She go to college every day. "
+                "They was playing cricket."
+            )
+        },
+    )
+
+    payload = response.get_json()
+    assert response.status_code == 200
+    assert failing_tool.calls == 1
+    assert payload["warning"] == (
+        "LanguageTool failed or timed out; results use rule-based "
+        "corrections only."
+    )
+    assert [
+        result["corrected"]
+        for result in payload["results"]
+    ] == [
+        "She goes to college every day.",
+        "They were playing cricket.",
+    ]
+
+
 def test_cors_allows_configured_local_frontend_origin(client):
     response = client.get(
         "/health",

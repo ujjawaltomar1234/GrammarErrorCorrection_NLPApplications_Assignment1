@@ -7,6 +7,8 @@ from difflib import SequenceMatcher
 
 logger = logging.getLogger(__name__)
 
+LANGUAGETOOL_REQUEST_TIMEOUT_SECONDS = 10
+
 @dataclass
 class Edit:
     start:int; end:int; original:str; replacement:str; category:str; explanation:str; source:str='Rule-based'
@@ -26,7 +28,13 @@ class GrammarEngine:
         if use_languagetool:
             try:
                 import language_tool_python
-                self.tool=language_tool_python.LanguageTool('en-US')
+
+                class BoundedLanguageTool(
+                    language_tool_python.LanguageTool
+                ):
+                    _TIMEOUT = LANGUAGETOOL_REQUEST_TIMEOUT_SECONDS
+
+                self.tool=BoundedLanguageTool('en-US')
             except Exception as error:
                 logger.warning(
                     "LanguageTool could not be initialized; using rule-based "
@@ -145,13 +153,13 @@ class GrammarEngine:
             if not any(e.start<k.end and k.start<e.end for k in kept): kept.append(e)
         return kept
     def _lt_edits(self,s):
-        if not self.tool:return []
+        if not self.tool:return [], False
         edits=[]
         try:
             matches=self.tool.check(s)
         except Exception:
             logger.exception("LanguageTool analysis failed")
-            return []
+            return [], True
         for m in matches:
             reps=list(getattr(m,'replacements',[]) or [])
             if not reps: continue
@@ -165,7 +173,7 @@ class GrammarEngine:
                 continue
             if len(rep)>60 or abs(len(rep)-(b-a))>35: continue
             edits.append(Edit(a,b,s[a:b],rep,cat,getattr(m,'message','Grammar suggestion.'),'LanguageTool'))
-        return self._nonoverlap(edits)
+        return self._nonoverlap(edits), False
     @staticmethod
     def _apply(s,edits):
         for e in sorted(edits,key=lambda x:x.start,reverse=True): s=s[:e.start]+e.replacement+s[e.end:]
@@ -202,7 +210,7 @@ class GrammarEngine:
                 source='Rule-based'
             )
         ]
-    def analyze_sentence(self,s):
+    def analyze_sentence(self,s, use_language_tool=True):
         unresolved = self._unresolved_agreement_issues(s)
         rules = (
             self._capitalization_edit(s)
@@ -211,7 +219,11 @@ class GrammarEngine:
 
         rules = self._nonoverlap(rules)
         occupied=[(e.start,e.end) for e in rules]
-        lt=[e for e in self._lt_edits(s) if not any(e.start<b and a<e.end for a,b in occupied)]
+        if use_language_tool:
+            lt, language_tool_failed = self._lt_edits(s)
+        else:
+            lt, language_tool_failed = [], False
+        lt=[e for e in lt if not any(e.start<b and a<e.end for a,b in occupied)]
         edits=self._nonoverlap(rules+lt)
         corrected=self._apply(s,edits)
         # Conservative overcorrection guard: reject large rewrites.
@@ -238,5 +250,21 @@ class GrammarEngine:
                 'error_category':categories[0] if len(categories)==1 else ('; '.join(categories) if categories else 'No error'),
                 'error_categories':categories,'edits':[e.to_dict() for e in edits],
                 'identified_error':', '.join(identified_errors) if identified_errors else 'No grammatical error identified',
-                'explanation':'No correction was needed.' if not all_issues else ' '.join(e.explanation for e in all_issues)}
-    def correct(self,text): return [self.analyze_sentence(s) for s in self.split_sentences(text)]
+                'explanation':'No correction was needed.' if not all_issues else ' '.join(e.explanation for e in all_issues),
+                'language_tool_failed':language_tool_failed}
+    def correct(self,text):
+        results = []
+        language_tool_failed = False
+
+        for sentence in self.split_sentences(text):
+            result = self.analyze_sentence(
+                sentence,
+                use_language_tool=not language_tool_failed,
+            )
+            language_tool_failed = (
+                language_tool_failed
+                or result["language_tool_failed"]
+            )
+            results.append(result)
+
+        return results

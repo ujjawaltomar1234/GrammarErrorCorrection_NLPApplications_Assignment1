@@ -27,10 +27,11 @@ corrections inside double-quoted text and rejects some risky rewrites.
 
 The project does not train or fine-tune a model. LanguageTool can be enabled
 for inference; the Render Docker image installs Java 17 and downloads
-LanguageTool. The deployed backend has been checked and evaluated, but its
-`/health` response reported LanguageTool disabled and unavailable during that
-run. The deployed frontend integration has not been verified from this
-workspace.
+LanguageTool. LanguageTool checks have a 10-second HTTP timeout. If a check
+fails, the backend continues with the handwritten rules and returns a warning
+instead of presenting the fallback result as a complete LanguageTool result.
+After one LanguageTool failure in a paragraph, later sentences use rules only
+for that request.
 
 ## Install and run locally
 
@@ -209,16 +210,16 @@ These curated results are not CoNLL results. LanguageTool metrics are not
 included: Java is not available in this workstation's PATH, and the deployed
 backend reported LanguageTool disabled during its CoNLL evaluation.
 
-## Render deployment
+## Deployment
 
-The current architecture uses **two separate services**:
+The current architecture uses two separate services:
 
 1. `backend/render.yaml` declares a Docker-based Flask API service with
    `rootDir: backend`. The Dockerfile provides Java 17, pre-downloads
    LanguageTool, and starts Gunicorn bound to Render's `$PORT`.
-2. The frontend is static HTML/CSS/JavaScript in `frontend/`; no frontend
-   service is declared in the Blueprint. It must be created separately in
-   the Render dashboard.
+2. The frontend is static HTML/CSS/JavaScript in `frontend/`, deployed
+   separately on Cloudflare Workers. It is not declared in the Render
+   Blueprint.
 
 ### Backend setup
 
@@ -226,8 +227,9 @@ The current architecture uses **two separate services**:
    repository connected to Render.
 2. In Render, create or sync a Blueprint using `backend/render.yaml`.
 3. Set the Blueprint's `ALLOWED_ORIGINS` environment variable in the Render
-   dashboard to the exact deployed frontend origin, such as
-   `https://<your-frontend-service>.onrender.com` with no trailing slash.
+   dashboard to the exact deployed frontend origin:
+   `https://grammarerrorcorrection-nlp-apps-assignment1.2025ab05043.workers.dev`
+   with no trailing slash.
    The Blueprint marks this value as manual because the service URL is not
    known in the source. Do not set it to `*`.
 4. `USE_LANGUAGETOOL=true` is in the Blueprint. The Docker image installs
@@ -245,23 +247,22 @@ Backend environment variables:
 
 The backend uses only application code and runtime dependencies; it does not
 need the CoNLL archive, prepared CSV, or evaluation scripts to serve
-correction requests. Docker and Java are not available in this workstation's
-PATH, so the production image was not built here. The deployed backend at
-`https://grammarerrorcorrection-nlpapplications.onrender.com` responded to
-health and correction requests. Its `/health` response was `ok`, but reported
-`language_tool_enabled: false` and `language_tool_available: false`.
+correction requests. The current Render backend URL is
+`https://grammarerrorcorrection-nlpapplications.onrender.com`. Its health
+endpoint reporting LanguageTool available means the client initialized; it
+does not guarantee that each LanguageTool check responds successfully.
 
 ### Frontend setup and API connection
 
-1. In Render, create a **Static Site** connected to this repository. Set the
-   root directory to `frontend/`, leave the build command empty, and set the
-   publish directory to `.` (relative to that root); no build step is needed.
+1. Publish the contents of `frontend/` using the existing Cloudflare Workers
+   deployment workflow. Republish after frontend changes so Cloudflare serves
+   the latest `app.js` and `index.html`.
 2. `frontend/config.js` currently points to
    `https://grammarerrorcorrection-nlpapplications.onrender.com`. If the
-   backend URL changes, update `productionApiBaseUrl` and redeploy the static
-   site.
-3. Add that same frontend origin to the backend's `ALLOWED_ORIGINS` value
-   and redeploy/restart the backend if needed.
+   backend URL changes, update `productionApiBaseUrl` and redeploy the
+   frontend.
+3. Keep the Cloudflare frontend origin in the backend's `ALLOWED_ORIGINS`
+   value and redeploy/restart the backend if it changes.
 
 The setting currently has this form:
 
@@ -272,11 +273,11 @@ const productionApiBaseUrl =
 
 ### Production verification checklist
 
-Set `$Frontend` to the frontend Static Site URL. The deployed backend URL is:
+The deployed service URLs are:
 
 ```powershell
 $Backend = "https://grammarerrorcorrection-nlpapplications.onrender.com"
-$Frontend = "https://<your-frontend-service>.onrender.com"
+$Frontend = "https://grammarerrorcorrection-nlp-apps-assignment1.2025ab05043.workers.dev"
 Invoke-RestMethod "$Backend/health"
 
 $Body = @{ text = "She go to college every day. They were playing cricket." } |

@@ -1,3 +1,4 @@
+import sys
 from types import SimpleNamespace
 
 from nlp import GrammarEngine
@@ -131,6 +132,50 @@ def test_languagetool_corrections_inside_quotes_are_skipped():
     result = engine.analyze_sentence(sentence)
 
     assert result["corrected"] == sentence
+
+
+def test_languagetool_client_uses_a_bounded_request_timeout(monkeypatch):
+    class FakeLanguageTool:
+        _TIMEOUT = 300
+
+        def __init__(self, _language):
+            self.timeout = self._TIMEOUT
+
+    monkeypatch.setitem(
+        sys.modules,
+        "language_tool_python",
+        SimpleNamespace(LanguageTool=FakeLanguageTool),
+    )
+
+    engine = GrammarEngine(use_languagetool=True)
+
+    assert engine.tool.timeout == 10
+
+
+def test_language_tool_failure_skips_remaining_sentences_and_keeps_rules():
+    class FailingLanguageTool:
+        def __init__(self):
+            self.calls = 0
+
+        def check(self, _sentence):
+            self.calls += 1
+            raise TimeoutError("LanguageTool timed out")
+
+    engine = GrammarEngine(use_languagetool=False)
+    failing_tool = FailingLanguageTool()
+    engine.tool = failing_tool
+
+    results = engine.correct(
+        "She go to college every day. They was playing cricket."
+    )
+
+    assert failing_tool.calls == 1
+    assert [result["corrected"] for result in results] == [
+        "She goes to college every day.",
+        "They were playing cricket.",
+    ]
+    assert results[0]["language_tool_failed"] is True
+    assert results[1]["language_tool_failed"] is False
 
 
 def test_conservative_mode_preserves_quoted_titles_and_singular_they():

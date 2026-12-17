@@ -38,6 +38,13 @@ function normalizeCorrectionResponse(data) {
         return null;
     }
 
+    if (
+        data.warning !== undefined &&
+        typeof data.warning !== "string"
+    ) {
+        return null;
+    }
+
     const results = [];
 
     for (const result of data.results) {
@@ -81,7 +88,10 @@ function normalizeCorrectionResponse(data) {
         });
     }
 
-    return { results };
+    return {
+        results,
+        warning: data.warning || ""
+    };
 }
 
 
@@ -398,10 +408,13 @@ checkButton.addEventListener("click", async () => {
 
         outputSection.classList.remove("hidden");
 
-        statusElement.textContent =
+        const analysisSummary =
             `${data.results.length} sentence` +
             `${data.results.length === 1 ? "" : "s"}` +
             " analyzed.";
+        statusElement.textContent = data.warning
+            ? `${data.warning} ${analysisSummary}`
+            : analysisSummary;
 
         outputSection.scrollIntoView({
             behavior: "smooth",

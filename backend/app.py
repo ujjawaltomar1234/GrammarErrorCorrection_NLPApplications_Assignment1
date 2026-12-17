@@ -108,6 +108,10 @@ def correct():
         ), 500
 
     results = []
+    language_tool_failed = any(
+        sentence["language_tool_failed"]
+        for sentence in analysis
+    )
 
     for sentence in analysis:
         results.append(
@@ -122,7 +126,15 @@ def correct():
             }
         )
 
-    return jsonify(results=results)
+    response = {"results": results}
+
+    if language_tool_failed:
+        response["warning"] = (
+            "LanguageTool failed or timed out; results use rule-based "
+            "corrections only."
+        )
+
+    return jsonify(response)
 
 
 @app.errorhandler(404)
